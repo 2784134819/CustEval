@@ -4,12 +4,14 @@ import json
 import os
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+OUTPUT_DIR = os.path.join(SCRIPT_DIR, "output")
+DATA_DIR = os.path.join(SCRIPT_DIR, "data")
 
 
 def load_data():
-    with open(os.path.join(SCRIPT_DIR, "eval_results.json"), "r", encoding="utf-8") as f:
+    with open(os.path.join(OUTPUT_DIR, "eval_results.json"), "r", encoding="utf-8") as f:
         results = json.load(f)
-    with open(os.path.join(SCRIPT_DIR, "task3_human_ref.json"), "r", encoding="utf-8") as f:
+    with open(os.path.join(DATA_DIR, "human_ref.json"), "r", encoding="utf-8") as f:
         human_refs = {r["id"]: r for r in json.load(f)}
     return results, human_refs
 
@@ -155,7 +157,7 @@ def check_5_independence(results):
         print(f"  {labels[metric_names.index(m1)]} vs {labels[metric_names.index(m2)]}: r={corr:.3f}{note}")
 
 
-if __name__ == "__main__":
+def main():
     results, human_refs = load_data()
     print("评估方案验证报告\n")
 
@@ -169,3 +171,7 @@ if __name__ == "__main__":
     passed = sum([c1, c2, c3])
     print(f"核心验证: {passed}/3 通过")
     print("结论: 方案合格" if passed == 3 else "结论: 存在需改进的地方")
+
+
+if __name__ == "__main__":
+    main()

@@ -6,10 +6,14 @@ import os
 
 from eval_prompts import build_eval_prompt, mock_evaluate, METRIC_DEFINITIONS
 
-DATA_DIR = os.path.dirname(os.path.abspath(__file__))
-AUTO_REPLIES_PATH = os.path.join(DATA_DIR, "task3_auto_replies.json")
-HUMAN_REF_PATH = os.path.join(DATA_DIR, "task3_human_ref.json")
-OUTPUT_PATH = os.path.join(DATA_DIR, "eval_results.json")
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(ROOT_DIR, "data")
+OUTPUT_DIR = os.path.join(ROOT_DIR, "output")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+AUTO_REPLIES_PATH = os.path.join(DATA_DIR, "auto_replies.json")
+HUMAN_REF_PATH = os.path.join(DATA_DIR, "human_ref.json")
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "eval_results.json")
 
 
 def load_data():

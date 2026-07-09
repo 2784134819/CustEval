@@ -51,12 +51,33 @@
 
 ## 二、评估方法
 
+### 项目结构
+
+```
+CustEval/
+├── README.md
+├── run.py                  # 一键运行: python run.py
+├── eval_prompts.py         # 评分指标定义 + Mock 规则引擎
+├── eval_pipeline.py        # 评估流水线主逻辑
+├── generate_report.py      # Markdown 报告生成
+├── validate.py             # 方案有效性验证
+├── data/                   # 输入数据
+│   ├── auto_replies.json   # 20 条自动回复
+│   ├── human_ref.json      # 人工参考回复
+│   └── eval_criteria.md    # 业务方评估要求
+├── output/                 # 评估产出
+│   ├── eval_results.json   # 逐条评分结果
+│   └── report.md           # 评估报告
+└── docs/                   # 文档
+    └── 主要任务.md
+```
+
 ### 评估流水线
 
 ```
-task3_auto_replies.json ──┐
-                          ├──> eval_pipeline.py ──> eval_results.json ──> generate_report.py ──> report.md
-task3_human_ref.json ─────┘
+data/auto_replies.json ──┐
+                          ├──> eval_pipeline.py ──> output/eval_results.json ──> generate_report.py ──> output/report.md
+data/human_ref.json ──────┘
 ```
 
 ### 评分方式
@@ -77,16 +98,20 @@ task3_human_ref.json ─────┘
 ### 运行方式
 
 ```bash
-# Mock 模式（默认，无需 API Key）
-python eval_pipeline.py
+# 一键运行（Mock 模式，无需 API Key）
+python run.py
 
-# 生成报告
-python generate_report.py
+# 分步运行
+python eval_pipeline.py          # 仅评估
+python generate_report.py        # 仅生成报告
+
+# 验证方案合理性
+python run.py --validate
+python validate.py               # 仅验证
 
 # LLM 模式（需设置环境变量）
-export ANTHROPIC_API_KEY=your_key   # 或 OPENAI_API_KEY=your_key
-python eval_pipeline.py --real
-python generate_report.py
+set ANTHROPIC_API_KEY=your_key   # Windows
+python run.py --real
 ```
 
 ---

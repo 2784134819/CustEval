@@ -5,8 +5,11 @@ import os
 import sys
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-RESULTS_PATH = os.path.join(SCRIPT_DIR, "eval_results.json")
-REPORT_PATH = os.path.join(SCRIPT_DIR, "report.md")
+OUTPUT_DIR = os.path.join(SCRIPT_DIR, "output")
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+RESULTS_PATH = os.path.join(OUTPUT_DIR, "eval_results.json")
+REPORT_PATH = os.path.join(OUTPUT_DIR, "report.md")
 
 METRIC_LABELS = {
     "accuracy": "准确性",
